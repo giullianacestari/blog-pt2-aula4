@@ -58,12 +58,15 @@ header {
 }
 
 main {
-    background-color: var(--bg-card);
-    /* Antes era fixo #FFFFFF */
-    color: var(--text-main);
-    max-width: 800px;
+    max-width: 1200px;
+    /* Aumentamos para caber 3 colunas */
     margin: 0 auto;
-    padding: 16px;
+    padding: 1rem;
+
+    /* Grid Base (Mobile: 1 coluna) */
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
 }
 
 article {
@@ -102,11 +105,18 @@ button {
     border-radius: 5px;
 }
 
+/* --- TABLET (Telas maiores que 600px) --- */
+@media (min-width: 600px) {
+    main {
+        grid-template-columns: repeat(2, 1fr);
+        /* 2 posts por fileira */
+    }
+}
 
-@media (max-width: 600px) {
-    article {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
+/* --- DESKTOP (Telas maiores que 1024px) --- */
+@media (min-width: 1024px) {
+    main {
+        grid-template-columns: repeat(3, 1fr);
+        /* 3 posts por fileira */
     }
 }

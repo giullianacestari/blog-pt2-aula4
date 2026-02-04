@@ -16,7 +16,7 @@ botoes.forEach(function (botao) {
   }
 });
 
-// 3. DARK MODE
+// DARK MODE
 const themeBtn = document.querySelector(".theme-toggle");
 themeBtn.addEventListener("click", () => {
   // Alterna a classe "dark-theme" no body
