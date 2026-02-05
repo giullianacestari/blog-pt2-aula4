@@ -1,122 +1,44 @@
 :root {
-    /* Cores que mudam conforme o tema */
-    --bg-body: #f0f2f5;
-    --bg-card: #ffffff;
-    --text-main: #333333;
-    --text-secondary: #555555;
-    --primary: #183C63;
-    --border-color: #dddddd;
-    --btn-bg: #f9f9f9;
-}
+    --cor-primaria: #771ba2;
+    --cor-secundaria: #af60e8;
+    --cor-fundo: #ffffff;
+    --cor-texto: #2d1e34;
+    --cor-contraste: #f3eef7;
 
-/* Quando o body tiver a classe dark-theme*/
-body.dark-theme {
-    --bg-body: #121212;
-    --bg-card: #1e1e1e;
-    --text-main: #e0e0e0;
-    --text-secondary: #b0b0b0;
-    --primary: #546c94;
-    --border-color: #333333;
-    --btn-bg: #2d2d2d;
-}
-
-/* Botão Tema */
-.theme-toggle {
-    position: fixed;
-    bottom: 25px;
-    right: 25px;
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    border: none;
-    background: var(--primary-color);
-    color: white;
-    font-size: 20px;
-    cursor: pointer;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    z-index: 1000;
+    --fonte-principal: 'Segoe UI', sans-serif;
 }
 
 body {
-    font-family: 'Segoe UI', sans-serif;
-    background-color: var(--bg-body);
-    margin: 0;
-    color: var(--text-main);
-    transition: background 0.3s, color 0.3s;
-    /* ! Transição adicionada */
+    font-family: var(--fonte-principal);
+    color: var(--cor-texto);
 }
 
-
 header {
-    background-color: var(--primary);
-    color: #ffffff;
+    background-color: var(--cor-primaria);
+    color: var(--cor-contraste);
     text-align: center;
-    max-width: 100vw;
-    /*! Alterei aqui*/
+    max-width: 800px;
     margin: 0 auto;
-    padding: 1rem;
+    padding: 16px;
 }
 
 main {
-    max-width: 1200px;
-    /* Aumentamos para caber 3 colunas */
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    max-width: 800px;
     margin: 0 auto;
-    padding: 1rem;
-
-    /* Grid Base (Mobile: 1 coluna) */
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 20px;
+    padding: 16px;
 }
 
 article {
     display: flex;
-    /* ! Todos abaixo foram adicionados na pt.2 */
-    background: var(--bg-card);
-    /* Usando a variável do card */
-    margin-bottom: 20px;
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    gap: 20px;
-    border: 1px solid var(--border-color);
 }
 
 img {
     width: 80px;
     height: 80px;
-    border-radius: 8px;
-    /*! Propriedade adicionada na pt.2*/
 }
 
 .artigo-autor {
     font-weight: bold;
-    /*! Propriedades adicionada na pt.2*/
-    color: var(--primary);
-    margin: 5px 0;
-}
-
-button {
-    cursor: pointer;
-    border: 1px solid var(--border-color);
-    background: var(--btn-bg);
-    color: var(--text-main);
-    padding: 5px 10px;
-    border-radius: 5px;
-}
-
-/* --- TABLET (Telas maiores que 600px) --- */
-@media (min-width: 600px) {
-    main {
-        grid-template-columns: repeat(2, 1fr);
-        /* 2 posts por fileira */
-    }
-}
-
-/* --- DESKTOP (Telas maiores que 1024px) --- */
-@media (min-width: 1024px) {
-    main {
-        grid-template-columns: repeat(3, 1fr);
-        /* 3 posts por fileira */
-    }
 }
